@@ -1,0 +1,29 @@
+plugins {
+    id("io.micronaut.library")
+    id 'java'
+}
+
+group = 'com.test'
+version = '0.1'
+repositories {
+    mavenCentral()
+}
+
+ // no version needed
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+dependencies {
+    annotationProcessor("io.micronaut.data:micronaut-data-processor")
+    annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
+    api("io.micronaut.data:micronaut-data-model")
+    api("io.micronaut.serde:micronaut-serde-api")
+    implementation("io.micronaut.data:micronaut-data-jdbc")
+    implementation("io.micronaut.serde:micronaut-serde-jackson")
+    implementation("jakarta.validation:jakarta.validation-api")
+
+
+}
+test {
+    useJUnitPlatform()
+}

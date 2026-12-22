@@ -1,0 +1,25 @@
+plugins {
+    id("io.micronaut.library")
+    id 'java'
+}
+
+group = 'com.test'
+version = '0.1'
+
+repositories {
+    mavenCentral()
+}
+
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+dependencies {
+    annotationProcessor("io.micronaut.data:micronaut-data-processor")
+    implementation(project(":domain"))
+    implementation("io.micronaut.data:micronaut-data-jdbc")
+    implementation("io.micronaut.sql:micronaut-jdbc-hikari")
+}
+
+test {
+    useJUnitPlatform()
+}

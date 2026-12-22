@@ -1,0 +1,5 @@
+CREATE TABLE BOOKING(
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(256) NOT NULL,
+    booking_date DATE NOT NULL
+)
